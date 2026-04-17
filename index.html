@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salon Client Requirement Form - Manu.DevLife</title>
+<style>
+:root{
+  --bg:#f4eee4;
+  --surface:#ffffff;
+  --surface-soft:#f3ede3;
+  --surface-strong:#171411;
+  --text:#423b34;
+  --muted:#8a7d71;
+  --line:#e5dacb;
+  --accent:#b18a4a;
+  --shadow:0 20px 50px rgba(55,35,12,.12);
+  --radius-xl:28px;
+  --radius-lg:18px;
+  --radius-md:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(177,138,74,.14), transparent 28%),
+    linear-gradient(180deg, #f8f3ea 0%, var(--bg) 100%);
+  color:var(--text);
+}
+.page{
+  width:min(1120px, calc(100% - 32px));
+  margin:32px auto 56px;
+}
+.hero{
+  background:linear-gradient(145deg, #1d1814 0%, #120f0d 100%);
+  color:#fffaf1;
+  border-radius:32px;
+  padding:34px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:auto -90px -90px auto;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(177,138,74,.4), rgba(177,138,74,0));
+}
+.eyebrow{
+  margin:0 0 10px;
+  color:#dcc9a4;
+  font-size:12px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+}
+.hero h1{
+  margin:0;
+  font-size:clamp(2rem, 5vw, 3.3rem);
+  line-height:1.06;
+  font-family:Georgia, "Times New Roman", serif;
+  font-weight:600;
+}
+.hero p{
+  margin:14px 0 0;
+  max-width:700px;
+  color:#efe0c7;
+  font-size:1rem;
+  line-height:1.7;
+}
+.section{
+  margin-top:24px;
+  background:var(--surface);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.section-head{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:26px 28px;
+  background:var(--surface-strong);
+  color:#f8f2ea;
+}
+.section-icon{
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:1px solid rgba(219,193,142,.4);
+  background:rgba(177,138,74,.12);
+  font-size:20px;
+}
+.section-head h2{
+  margin:0;
+  font-size:clamp(1.65rem, 2vw, 2.1rem);
+  font-weight:500;
+  font-family:Georgia, "Times New Roman", serif;
+}
+.section-body{padding:28px}
+.grid{display:grid;gap:18px}
+.grid.two{grid-template-columns:repeat(2, minmax(0, 1fr))}
+.grid.three{grid-template-columns:repeat(3, minmax(0, 1fr))}
+.full{grid-column:1 / -1}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.field label,
+.group-title{
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.2em;
+  font-size:.76rem;
+  font-weight:700;
+}
+.hint{
+  margin:-2px 0 6px;
+  color:#998d82;
+  font-size:.92rem;
+}
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="url"],
+textarea{
+  width:100%;
+  padding:16px 18px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--line);
+  background:var(--surface-soft);
+  color:var(--text);
+  font-size:1rem;
+  outline:none;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+textarea{
+  min-height:120px;
+  resize:vertical;
+}
+input:focus,
+textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(177,138,74,.14);
+}
+.divider{
+  margin:26px 0;
+  height:1px;
+  background:var(--line);
+}
+.option-grid{
+  display:grid;
+  gap:14px;
+}
+.option-grid.two{grid-template-columns:repeat(2, minmax(0, 1fr))}
+.option-grid.three{grid-template-columns:repeat(3, minmax(0, 1fr))}
+.option-card,
+.swatch-card{position:relative}
+.option-card input,
+.swatch-card input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+.option-card label{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:56px;
+  padding:16px 18px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface-soft);
+  cursor:pointer;
+  transition:all .22s ease;
+  font-size:1rem;
+}
+.option-card label::before{
+  content:"";
+  width:18px;
+  height:18px;
+  border-radius:6px;
+  border:1.5px solid #d5c5ad;
+  background:#fffdf9;
+  flex:0 0 18px;
+  transition:all .22s ease;
+}
+.option-card.radio label::before{border-radius:50%}
+.option-card input:checked + label{
+  border-color:rgba(177,138,74,.8);
+  background:linear-gradient(135deg, #f6eddf 0%, #efe1c7 100%);
+  box-shadow:0 12px 24px rgba(177,138,74,.18);
+  transform:translateY(-2px);
+}
+.option-card input:checked + label::before{
+  border-color:var(--accent);
+  background:radial-gradient(circle at center, var(--accent) 0 45%, transparent 46%);
+}
+.option-card input:focus-visible + label,
+.swatch-card input:focus-visible + label{
+  outline:3px solid rgba(177,138,74,.3);
+  outline-offset:2px;
+}
+.tabs{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.tab-btn{
+  border:none;
+  min-width:120px;
+  padding:14px 18px;
+  border-radius:999px;
+  background:#ded4c3;
+  color:#5a4f44;
+  font-weight:700;
+  letter-spacing:.08em;
+  cursor:pointer;
+  transition:all .22s ease;
+}
+.tab-btn.active{
+  background:linear-gradient(135deg, #251d18 0%, #473425 100%);
+  color:#fff5e9;
+  box-shadow:0 10px 24px rgba(37,29,24,.22);
+}
+.tab-panel{display:none;margin-top:20px}
+.tab-panel.active{display:block}
+.swatches{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.swatch-card label{
+  display:block;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  cursor:pointer;
+  border:4px solid transparent;
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.swatch-card input:checked + label{
+  border-color:#fff7ea;
+  box-shadow:0 0 0 2px rgba(177,138,74,.85), 0 12px 24px rgba(0,0,0,.12);
+  transform:translateY(-2px);
+}
+.swatch-gold{background:#d7b165}
+.swatch-ink{background:#21213d}
+.swatch-champagne{background:#ecd7a7}
+.swatch-rose{background:#fd5f9d}
+.swatch-forest{background:#2f6f2f}
+.swatch-violet{background:#7741de}
+.swatch-red{background:#ea231f}
+.swatch-blue{background:#1698ba}
+.inline-note{
+  margin-top:10px;
+  color:#87796d;
+  font-size:.92rem;
+}
+.actions{
+  margin-top:26px;
+  display:grid;
+  gap:12px;
+}
+.submit-btn{
+  width:100%;
+  border:none;
+  padding:18px 22px;
+  border-radius:16px;
+  background:linear-gradient(135deg, #b18a4a 0%, #8f6a31 100%);
+  color:#fff9f0;
+  font-size:1.05rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease;
+  box-shadow:0 18px 34px rgba(143,106,49,.28);
+}
+.submit-btn:hover{transform:translateY(-2px)}
+.submit-btn:active{transform:translateY(0)}
+.footer-note{
+  text-align:center;
+  color:#8d8072;
+  font-size:.92rem;
+}
+.booking-extra{transition:opacity .25s ease}
+.booking-extra.is-disabled{opacity:.55}
+@media (max-width: 900px){
+  .grid.two,
+  .grid.three,
+  .option-grid.two,
+  .option-grid.three{grid-template-columns:1fr}
+  .section-body,
+  .section-head{padding:22px}
+}
+@media (max-width: 640px){
+  .page{
+    width:min(100% - 20px, 1120px);
+    margin:20px auto 40px;
+  }
+  .hero{
+    padding:26px 22px;
+    border-radius:24px;
+  }
+  .tabs{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+  .tab-btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hero">
+    <p class="eyebrow">Client Intake Form</p>
+    <h1>Salon Website Requirement Form</h1>
+    <p>Share your business details, website goals, booking preferences, design direction, and launch needs in one place. Everything stays simple, clickable, and easy to review before submission.</p>
+  </section>
+
+  <form id="requirementForm" novalidate>
+    <section class="section">
+      <div class="section-head">
+        <div class="section-icon">BI</div>
+        <h2>Business Information</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid two">
+          <div class="field">
+            <label for="salonName">Salon Name *</label>
+            <input id="salonName" name="salonName" type="text" placeholder="e.g. Luxe Unisex Salon" required />
+          </div>
+          <div class="field">
+            <label for="tagline">Tagline</label>
+            <input id="tagline" name="tagline" type="text" placeholder="e.g. Where Style Meets Elegance" />
+          </div>
+          <div class="field">
+            <label for="ownerName">Owner Name *</label>
+            <input id="ownerName" name="ownerName" type="text" placeholder="Full name" required />
+          </div>
+          <div class="field">
+            <label for="contactNumber">Contact Number *</label>
+            <input id="contactNumber" name="contactNumber" type="tel" placeholder="+91 XXXXXX XXXXX" required />
+          </div>
+          <div class="field">
+            <label for="whatsappNumber">WhatsApp Number</label>
+            <input id="whatsappNumber" name="whatsappNumber" type="tel" placeholder="+91 XXXXXX XXXXX" />
+          </div>
+          <div class="field">
+            <label for="emailAddress">Email Address</label>
+            <input id="emailAddress" name="emailAddress" type="email" placeholder="salon@example.com" />
+          </div>
+          <div class="field full">
+            <label for="salonAddress">Salon Address *</label>
+            <input id="salonAddress" name="salonAddress" type="text" placeholder="Full address with city & pincode" required />
+          </div>
+          <div class="field">
+            <label for="googleMaps">Google Maps Link</label>
+            <input id="googleMaps" name="googleMaps" type="url" placeholder="https://maps.google.com/..." />
+          </div>
+          <div class="field">
+            <label for="workingHours">Working Hours</label>
+            <input id="workingHours" name="workingHours" type="text" placeholder="e.g. Mon-Sun, 9 AM - 9 PM" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-icon">SF</div>
+        <h2>Services & Features</h2>
+      </div>
+      <div class="section-body">
+        <p class="group-title">Select Salon Services</p>
+        <p class="hint">Choose the service categories and click the items you want featured on the website.</p>
+        <div class="tabs" role="tablist" aria-label="Salon services">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-hair" data-tab="hair">Hair</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-skin" data-tab="skin">Skin</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-makeup" data-tab="makeup">Makeup</button>
+        </div>
+
+        <div id="tab-hair" class="tab-panel active" role="tabpanel">
+          <div class="option-grid three">
+            <div class="option-card"><input id="service-haircut" type="checkbox" name="services" value="Haircut" /><label for="service-haircut">Haircut</label></div>
+            <div class="option-card"><input id="service-hairspa" type="checkbox" name="services" value="Hair Spa" /><label for="service-hairspa">Hair Spa</label></div>
+            <div class="option-card"><input id="service-haircolor" type="checkbox" name="services" value="Hair Color" /><label for="service-haircolor">Hair Color</label></div>
+            <div class="option-card"><input id="service-keratin" type="checkbox" name="services" value="Keratin" /><label for="service-keratin">Keratin</label></div>
+            <div class="option-card"><input id="service-rebonding" type="checkbox" name="services" value="Rebonding" /><label for="service-rebonding">Rebonding</label></div>
+            <div class="option-card"><input id="service-hairtreat" type="checkbox" name="services" value="Hair Treatment" /><label for="service-hairtreat">Hair Treatment</label></div>
+          </div>
+        </div>
+
+        <div id="tab-skin" class="tab-panel" role="tabpanel">
+          <div class="option-grid three">
+            <div class="option-card"><input id="service-detan" type="checkbox" name="services" value="De-Tan" /><label for="service-detan">De-Tan</label></div>
+            <div class="option-card"><input id="service-facial" type="checkbox" name="services" value="Facial" /><label for="service-facial">Facial</label></div>
+            <div class="option-card"><input id="service-cleanup" type="checkbox" name="services" value="Clean-up" /><label for="service-cleanup">Clean-up</label></div>
+            <div class="option-card"><input id="service-manicure" type="checkbox" name="services" value="Manicure" /><label for="service-manicure">Manicure</label></div>
+            <div class="option-card"><input id="service-pedicure" type="checkbox" name="services" value="Pedicure" /><label for="service-pedicure">Pedicure</label></div>
+            <div class="option-card"><input id="service-skincare" type="checkbox" name="services" value="Skin Care Packages" /><label for="service-skincare">Skin Care Packages</label></div>
+          </div>
+        </div>
+
+        <div id="tab-makeup" class="tab-panel" role="tabpanel">
+          <div class="option-grid three">
+            <div class="option-card"><input id="service-bridal" type="checkbox" name="services" value="Bridal Makeup" /><label for="service-bridal">Bridal Makeup</label></div>
+            <div class="option-card"><input id="service-party" type="checkbox" name="services" value="Party Makeup" /><label for="service-party">Party Makeup</label></div>
+            <div class="option-card"><input id="service-trial" type="checkbox" name="services" value="Trial Makeup" /><label for="service-trial">Trial Makeup</label></div>
+            <div class="option-card"><input id="service-engagement" type="checkbox" name="services" value="Engagement Makeup" /><label for="service-engagement">Engagement Makeup</label></div>
+            <div class="option-card"><input id="service-occasion" type="checkbox" name="services" value="Occasion Makeup" /><label for="service-occasion">Occasion Makeup</label></div>
+            <div class="option-card"><input id="service-mehendi" type="checkbox" name="services" value="Mehendi Services" /><label for="service-mehendi">Mehendi Services</label></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="group-title">Website Features Needed</p>
+        <div class="option-grid three">
+          <div class="option-card"><input id="feature-booking" type="checkbox" name="features" value="Online Booking" /><label for="feature-booking">Online Booking</label></div>
+          <div class="option-card"><input id="feature-whatsapp" type="checkbox" name="features" value="WhatsApp Chat" /><label for="feature-whatsapp">WhatsApp Chat</label></div>
+          <div class="option-card"><input id="feature-gallery" type="checkbox" name="features" value="Gallery" /><label for="feature-gallery">Gallery</label></div>
+          <div class="option-card"><input id="feature-offers" type="checkbox" name="features" value="Offers Section" /><label for="feature-offers">Offers Section</label></div>
+          <div class="option-card"><input id="feature-testimonials" type="checkbox" name="features" value="Testimonials" /><label for="feature-testimonials">Testimonials</label></div>
+          <div class="option-card"><input id="feature-instagram" type="checkbox" name="features" value="Instagram Feed" /><label for="feature-instagram">Instagram Feed</label></div>
+          <div class="option-card"><input id="feature-admin" type="checkbox" name="features" value="Admin Panel" /><label for="feature-admin">Admin Panel</label></div>
+          <div class="option-card"><input id="feature-pricing" type="checkbox" name="features" value="Price List" /><label for="feature-pricing">Price List</label></div>
+          <div class="option-card"><input id="feature-reviews" type="checkbox" name="features" value="Review Section" /><label for="feature-reviews">Review Section</label></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-icon">WP</div>
+        <h2>Website Purpose</h2>
+      </div>
+      <div class="section-body">
+        <p class="group-title">Select All That Apply</p>
+        <div class="option-grid three">
+          <div class="option-card"><input id="purpose-services" type="checkbox" name="purpose" value="Show Services" /><label for="purpose-services">Show Services</label></div>
+          <div class="option-card"><input id="purpose-booking" type="checkbox" name="purpose" value="Online Booking" /><label for="purpose-booking">Online Booking</label></div>
+          <div class="option-card"><input id="purpose-brand" type="checkbox" name="purpose" value="Brand Awareness" /><label for="purpose-brand">Brand Awareness</label></div>
+          <div class="option-card"><input id="purpose-portfolio" type="checkbox" name="purpose" value="Portfolio / Gallery" /><label for="purpose-portfolio">Portfolio / Gallery</label></div>
+          <div class="option-card"><input id="purpose-engagement" type="checkbox" name="purpose" value="Customer Engagement" /><label for="purpose-engagement">Customer Engagement</label></div>
+        </div>
+        <div class="field" style="margin-top:18px">
+          <label for="purposeOther">Other (Describe)</label>
+          <input id="purposeOther" name="purposeOther" type="text" placeholder="Any other goal..." />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-icon">BK</div>
+        <h2>Appointment & Booking</h2>
+      </div>
+      <div class="section-body">
+        <p class="group-title">Do You Need Online Booking?</p>
+        <div class="option-grid two">
+          <div class="option-card radio"><input id="booking-yes" type="radio" name="needsBooking" value="Yes" /><label for="booking-yes">Yes</label></div>
+          <div class="option-card radio"><input id="booking-no" type="radio" name="needsBooking" value="No" /><label for="booking-no">No</label></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div id="bookingExtra" class="booking-extra is-disabled">
+          <p class="group-title">If Yes - Preferred Booking Method</p>
+          <div class="option-grid three">
+            <div class="option-card"><input id="booking-whatsapp" type="checkbox" name="bookingMethod" value="WhatsApp Booking" /><label for="booking-whatsapp">WhatsApp Booking</label></div>
+            <div class="option-card"><input id="booking-call" type="checkbox" name="bookingMethod" value="Call Booking" /><label for="booking-call">Call Booking</label></div>
+            <div class="option-card"><input id="booking-form" type="checkbox" name="bookingMethod" value="Form Booking" /><label for="booking-form">Form Booking</label></div>
+          </div>
+
+          <div class="grid two" style="margin-top:18px">
+            <div class="field">
+              <label for="timeSlots">Available Time Slots</label>
+              <input id="timeSlots" name="timeSlots" type="text" placeholder="e.g. 9AM-1PM, 3PM-8PM" />
+            </div>
+            <div class="field">
+              <label for="bookingRules">Booking Rules</label>
+              <input id="bookingRules" name="bookingRules" type="text" placeholder="e.g. 24hr advance, no cancellation" />
+            </div>
+          </div>
+          <p class="inline-note">These fields stay optional, but they help define the booking flow more clearly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-icon">DP</div>
+        <h2>Design Preferences</h2>
+      </div>
+      <div class="section-body">
+        <p class="group-title">Preferred Color Theme</p>
+        <div class="swatches" aria-label="Preferred color theme">
+          <div class="swatch-card"><input id="theme-gold" type="radio" name="themeColor" value="Gold" /><label for="theme-gold" class="swatch-gold" title="Gold"></label></div>
+          <div class="swatch-card"><input id="theme-ink" type="radio" name="themeColor" value="Navy / Ink" /><label for="theme-ink" class="swatch-ink" title="Navy / Ink"></label></div>
+          <div class="swatch-card"><input id="theme-champagne" type="radio" name="themeColor" value="Champagne" /><label for="theme-champagne" class="swatch-champagne" title="Champagne"></label></div>
+          <div class="swatch-card"><input id="theme-rose" type="radio" name="themeColor" value="Rose Pink" /><label for="theme-rose" class="swatch-rose" title="Rose Pink"></label></div>
+          <div class="swatch-card"><input id="theme-forest" type="radio" name="themeColor" value="Forest Green" /><label for="theme-forest" class="swatch-forest" title="Forest Green"></label></div>
+          <div class="swatch-card"><input id="theme-violet" type="radio" name="themeColor" value="Violet" /><label for="theme-violet" class="swatch-violet" title="Violet"></label></div>
+          <div class="swatch-card"><input id="theme-red" type="radio" name="themeColor" value="Red" /><label for="theme-red" class="swatch-red" title="Red"></label></div>
+          <div class="swatch-card"><input id="theme-blue" type="radio" name="themeColor" value="Blue" /><label for="theme-blue" class="swatch-blue" title="Blue"></label></div>
+        </div>
+
+        <div class="field" style="margin-top:18px">
+          <label for="customColorPreference">Custom Color Preference</label>
+          <input id="customColorPreference" name="customColorPreference" type="text" placeholder="e.g. White & Rose Gold, Black & Silver..." />
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="group-title">Design Style</p>
+        <div class="option-grid three">
+          <div class="option-card"><input id="style-modern" type="checkbox" name="designStyle" value="Modern" /><label for="style-modern">Modern</label></div>
+          <div class="option-card"><input id="style-luxury" type="checkbox" name="designStyle" value="Luxury" /><label for="style-luxury">Luxury</label></div>
+          <div class="option-card"><input id="style-minimal" type="checkbox" name="designStyle" value="Minimal" /><label for="style-minimal">Minimal</label></div>
+          <div class="option-card"><input id="style-trendy" type="checkbox" name="designStyle" value="Trendy" /><label for="style-trendy">Trendy</label></div>
+        </div>
+
+        <div class="grid two" style="margin-top:18px">
+          <div class="field">
+            <label for="referenceSites">Reference Website URLs</label>
+            <input id="referenceSites" name="referenceSites" type="text" placeholder="Any websites you like the look of" />
+          </div>
+          <div class="field">
+            <label for="fontPreference">Font Preference</label>
+            <input id="fontPreference" name="fontPreference" type="text" placeholder="e.g. Modern, Elegant, Bold..." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-icon">SM</div>
+        <h2>Social Media Links</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid two">
+          <div class="field">
+            <label for="instagramLink">Instagram</label>
+            <input id="instagramLink" name="instagramLink" type="url" placeholder="https://instagram.com/..." />
+          </div>
+          <div class="field">
+            <label for="facebookLink">Facebook</label>
+            <input id="facebookLink" name="facebookLink" type="url" placeholder="https://facebook.com/..." />
+          </div>
+          <div class="field">
+            <label for="youtubeLink">YouTube</label>
+            <input id="youtubeLink" name="youtubeLink" type="url" placeholder="https://youtube.com/..." />
+          </div>
+          <div class="field">
+            <label for="otherSocialLink">Other (LinkedIn, X, etc.)</label>
+            <input id="otherSocialLink" name="otherSocialLink" type="url" placeholder="Any other social link" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-icon">DH</div>
+        <h2>Domain, Hosting & Admin</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid two">
+          <div>
+            <p class="group-title">Domain Name</p>
+            <div class="option-grid" style="margin-top:12px">
+              <div class="option-card radio"><input id="domain-have" type="radio" name="domainStatus" value="Already have one" /><label for="domain-have">Already Have One</label></div>
+              <div class="option-card radio"><input id="domain-buy" type="radio" name="domainStatus" value="Need to buy" /><label for="domain-buy">Need to Buy</label></div>
+            </div>
+          </div>
+          <div>
+            <p class="group-title">Hosting</p>
+            <div class="option-grid" style="margin-top:12px">
+              <div class="option-card radio"><input id="hosting-have" type="radio" name="hostingStatus" value="Already available" /><label for="hosting-have">Already Available</label></div>
+              <div class="option-card radio"><input id="hosting-setup" type="radio" name="hostingStatus" value="Need setup" /><label for="hosting-setup">Need Setup</label></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:18px">
+          <label for="domainName">Domain Name (If You Have One)</label>
+          <input id="domainName" name="domainName" type="text" placeholder="e.g. www.mysalon.com" />
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <p class="group-title">Admin Panel (To Update Services, Prices, Images Yourself)</p>
+          <div class="option-grid two" style="margin-top:12px">
+            <div class="option-card radio"><input id="admin-yes" type="radio" name="adminPanel" value="Yes, I want an admin panel" /><label for="admin-yes">Yes, I want an admin panel</label></div>
+            <div class="option-card radio"><input id="admin-no" type="radio" name="adminPanel" value="No, not needed" /><label for="admin-no">No, not needed</label></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-icon">AR</div>
+        <h2>Additional Requirements</h2>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label for="additionalNotes">Any Other Specific Requests Or Notes</label>
+          <textarea id="additionalNotes" name="additionalNotes" placeholder="Write anything specific you want us to know about your vision, special features, language preferences, etc..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="submit-btn" type="submit">Submit Requirement on WhatsApp</button>
+          <div class="footer-note">This will open WhatsApp with a pre-filled summary of the full requirement form.</div>
+        </div>
+      </div>
+    </section>
+  </form>
+</div>
+
+<script>
+const form = document.getElementById("requirementForm");
+const tabButtons = document.querySelectorAll(".tab-btn");
+const tabPanels = document.querySelectorAll(".tab-panel");
+const bookingExtra = document.getElementById("bookingExtra");
+const bookingRadios = document.querySelectorAll('input[name="needsBooking"]');
+
+tabButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.tab;
+
+    tabButtons.forEach((tab) => {
+      const isActive = tab === button;
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+    });
+
+    tabPanels.forEach((panel) => {
+      panel.classList.toggle("active", panel.id === `tab-${target}`);
+    });
+  });
+});
+
+function updateBookingState() {
+  const selected = document.querySelector('input[name="needsBooking"]:checked');
+  const enabled = selected && selected.value === "Yes";
+  const inputs = bookingExtra.querySelectorAll("input");
+
+  bookingExtra.classList.toggle("is-disabled", !enabled);
+  inputs.forEach((input) => {
+    input.disabled = !enabled;
+    if (!enabled && input.type === "checkbox") {
+      input.checked = false;
+    }
+    if (!enabled && input.type !== "checkbox") {
+      input.value = "";
+    }
+  });
+}
+
+bookingRadios.forEach((radio) => radio.addEventListener("change", updateBookingState));
+updateBookingState();
+
+function getCheckedValues(name) {
+  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((input) => input.value);
+}
+
+function getSingleValue(name) {
+  const selected = document.querySelector(`input[name="${name}"]:checked`);
+  return selected ? selected.value : "";
+}
+
+function valueOf(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function linesFromList(title, values) {
+  return `${title}: ${values.length ? values.join(", ") : "Not specified"}`;
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (!form.reportValidity()) {
+    return;
+  }
+
+  const messageLines = [
+    "Salon Website Requirement Form",
+    "",
+    "Business Information",
+    `Salon Name: ${valueOf("salonName")}`,
+    `Tagline: ${valueOf("tagline") || "Not specified"}`,
+    `Owner Name: ${valueOf("ownerName")}`,
+    `Contact Number: ${valueOf("contactNumber")}`,
+    `WhatsApp Number: ${valueOf("whatsappNumber") || "Not specified"}`,
+    `Email Address: ${valueOf("emailAddress") || "Not specified"}`,
+    `Salon Address: ${valueOf("salonAddress")}`,
+    `Google Maps Link: ${valueOf("googleMaps") || "Not specified"}`,
+    `Working Hours: ${valueOf("workingHours") || "Not specified"}`,
+    "",
+    "Services & Features",
+    linesFromList("Services", getCheckedValues("services")),
+    linesFromList("Website Features", getCheckedValues("features")),
+    "",
+    "Website Purpose",
+    linesFromList("Purpose", getCheckedValues("purpose")),
+    `Other Purpose: ${valueOf("purposeOther") || "Not specified"}`,
+    "",
+    "Appointment & Booking",
+    `Needs Online Booking: ${getSingleValue("needsBooking") || "Not specified"}`,
+    linesFromList("Booking Method", getCheckedValues("bookingMethod")),
+    `Available Time Slots: ${valueOf("timeSlots") || "Not specified"}`,
+    `Booking Rules: ${valueOf("bookingRules") || "Not specified"}`,
+    "",
+    "Design Preferences",
+    `Preferred Color Theme: ${getSingleValue("themeColor") || "Not specified"}`,
+    `Custom Color Preference: ${valueOf("customColorPreference") || "Not specified"}`,
+    linesFromList("Design Style", getCheckedValues("designStyle")),
+    `Reference Websites: ${valueOf("referenceSites") || "Not specified"}`,
+    `Font Preference: ${valueOf("fontPreference") || "Not specified"}`,
+    "",
+    "Social Media Links",
+    `Instagram: ${valueOf("instagramLink") || "Not specified"}`,
+    `Facebook: ${valueOf("facebookLink") || "Not specified"}`,
+    `YouTube: ${valueOf("youtubeLink") || "Not specified"}`,
+    `Other Social Link: ${valueOf("otherSocialLink") || "Not specified"}`,
+    "",
+    "Domain, Hosting & Admin",
+    `Domain Status: ${getSingleValue("domainStatus") || "Not specified"}`,
+    `Hosting Status: ${getSingleValue("hostingStatus") || "Not specified"}`,
+    `Domain Name: ${valueOf("domainName") || "Not specified"}`,
+    `Admin Panel: ${getSingleValue("adminPanel") || "Not specified"}`,
+    "",
+    "Additional Requirements",
+    valueOf("additionalNotes") || "Not specified"
+  ];
+
+  const phoneNumber = "919515022680";
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(messageLines.join("\n"))}`;
+  window.open(whatsappUrl, "_blank", "noopener");
+});
+</script>
+</body>
+</html>
